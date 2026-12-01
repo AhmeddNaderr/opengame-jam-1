@@ -1,0 +1,17 @@
+# Secrets: never commit API keys (fal, ElevenLabs, OpenGame tokens)
+.env
+.env.*
+*.key
+
+# OpenGame CLI deploy state (holds private preview links)
+.opengame/
+
+# Build output and dependencies
+node_modules/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
