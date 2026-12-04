@@ -3,7 +3,7 @@
 An original browser game for OpenGame Game Jam #1 (jam slug `global-ai-game-jam-2026`).
 **Entries close 18 December 2026, 11:59 pm PT (19 Dec, 08:00 UTC).**
 
-Read [docs/HANDOFF.md](docs/HANDOFF.md) first for the current status and next steps.
+Read [docs/PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) first: it has the full design, every asset, the status and the next steps. [docs/HANDOFF.md](docs/HANDOFF.md) is the shorter version.
 
 ## Hard rules (from the creator)
 

@@ -44,6 +44,17 @@ foreground framing, painted textures, VFX and rigged models. They built an in-ga
 **developer console** early to tune and test fast. They say AI level design "screws up a
 lot", so they hand-fix layouts.
 
+**Sea town night biome** (their 2 Dec post, 44 s clip):
+- The whole palette shifts per biome. Night is almost monochrome deep blue and violet, and
+  the only warm color is lantern light: small warm pools on the ground plus glowing lamps.
+- Same camera, same round arena shape and same dark framing in every biome, so the game
+  feels like one world.
+- Characters are tiny (about 1/10 of the screen height) and read through strong
+  silhouette and contrast, not size. Enemies get small name tags and health bars.
+- Combat effects glow (slashes, impact flashes, sparkles) and are the brightest thing on
+  screen for a moment.
+- The creator says it was built with Claude and no special skills.
+
 **Lesson for us:** the look is mostly light, framing, palette discipline and motion layered
 over decent assets. A great generator alone does not get you there.
 
