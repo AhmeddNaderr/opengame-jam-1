@@ -47,4 +47,5 @@ If not signed in, run `opengame login --json`, give the creator the link and cod
 - `docs/BEANCAT_PROMPTS.md`: the image prompts the creator runs on beancat.ai.
 - `art/reference/`: the creator's original concept art (style source).
 - `art/incoming/`: generated images from beancat, before processing.
-- Game code: not started yet (planned: Vite + Three.js, bundled locally, no CDN).
+- Game code: `src/` (Vite + Three.js, bundled locally, no CDN). Art pipeline: `tools/process_art.py` writes `public/assets/`.
+- `docs/ART_REVIEW.md`: art review results. `docs/PROMPTS_ROUND2.md`: prompts for the missing art.

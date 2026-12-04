@@ -1,0 +1,149 @@
+:root {
+  --cream: #fff6e6;
+  --ink: #4a3426;
+  --blue: #8fb3e0;
+  --blue-dark: #4f73a8;
+  --red: #d9483b;
+  --font: ui-rounded, 'Nunito', 'Varela Round', 'Trebuchet MS', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1d2a1a; }
+body { font-family: var(--font); color: var(--ink); user-select: none; }
+
+#app { position: fixed; inset: 0; }
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---- Painted-look overlays (cheap, all screen space) ---- */
+#shafts, #framing, #grain { position: absolute; inset: 0; pointer-events: none; }
+
+#shafts {
+  mix-blend-mode: screen;
+  background:
+    linear-gradient(115deg, transparent 18%, rgba(255, 226, 160, 0.20) 24%, transparent 31%),
+    linear-gradient(115deg, transparent 40%, rgba(255, 230, 170, 0.14) 46%, transparent 54%),
+    linear-gradient(115deg, transparent 62%, rgba(255, 220, 150, 0.12) 66%, transparent 72%);
+  animation: shafts 9s ease-in-out infinite alternate;
+}
+@keyframes shafts { from { opacity: 0.65; transform: translateX(-1.5%); } to { opacity: 1; transform: translateX(1.5%); } }
+
+#framing { overflow: hidden; }
+#framing .leaf {
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center bottom;
+  filter: brightness(0.32) saturate(1.25) hue-rotate(-8deg) blur(5px);
+  transform-origin: 50% 100%;
+  animation: sway 6s ease-in-out infinite alternate;
+  opacity: 0.97;
+}
+@keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+
+#grain {
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  background-size: 256px 256px;
+}
+#grain::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 46%, transparent 52%, rgba(40, 24, 10, 0.42) 100%);
+}
+
+/* ---- HUD ---- */
+.hidden { display: none !important; }
+
+.panel {
+  background: var(--cream);
+  border: 4px solid var(--blue);
+  border-radius: 18px;
+  box-shadow: 0 4px 0 rgba(60, 40, 20, 0.25), inset 0 0 0 2px #fff;
+  padding: 8px 14px;
+  font-weight: 800;
+}
+
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-left { position: absolute; top: 16px; left: 16px; font-size: 24px; }
+#hud-left .row { display: flex; align-items: center; gap: 10px; }
+#hud-left img { width: 38px; }
+.stars { font-size: 22px; letter-spacing: 2px; color: #f2b73a; text-shadow: 0 2px 0 #b07a16; min-height: 26px; }
+.stars .off { color: #d8cdbb; text-shadow: none; }
+
+#hud-timer {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  font-size: 30px; min-width: 90px; text-align: center;
+}
+#hud-timer.low { color: var(--red); animation: pulse 0.5s ease-in-out infinite alternate; }
+@keyframes pulse { to { transform: translateX(-50%) scale(1.08); } }
+
+#hud-task {
+  position: absolute; top: 16px; right: 16px; font-size: 18px; max-width: 320px; text-align: right;
+}
+
+#stamina {
+  position: absolute; left: 16px; bottom: 18px; width: 220px; height: 26px;
+  background: var(--cream); border: 4px solid var(--blue); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 4px 0 rgba(60, 40, 20, 0.25);
+}
+#stamina-fill {
+  position: absolute; inset: 0; width: 100%;
+  background: linear-gradient(180deg, #9fd0ff, #5e93d6);
+  transition: width 0.08s linear;
+}
+#stamina span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-weight: 900; font-size: 13px; letter-spacing: 3px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+#stamina.empty { animation: shake 0.3s linear; }
+@keyframes shake { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+
+#pointer {
+  position: absolute; width: 54px; height: 54px; margin: -27px 0 0 -27px;
+  background: var(--cream); border: 4px solid var(--red); border-radius: 50%;
+  display: grid; place-items: center;
+  box-shadow: 0 3px 0 rgba(60, 40, 20, 0.3);
+}
+#pointer img { width: 30px; }
+#pointer::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  border: 9px solid transparent; border-left: 14px solid var(--red);
+  transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateX(36px);
+}
+
+#toast {
+  position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%);
+  font-size: 44px; font-weight: 900; color: #fff;
+  text-shadow: 0 4px 0 var(--blue-dark), 0 0 18px rgba(0,0,0,0.35);
+  pointer-events: none; opacity: 0; transition: opacity 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translate(-50%, -60%); }
+
+/* ---- Screens ---- */
+.screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; background: radial-gradient(ellipse at center, rgba(255, 240, 210, 0.15), rgba(20, 30, 15, 0.55));
+}
+#logo { width: min(560px, 80vw); filter: drop-shadow(0 8px 10px rgba(0,0,0,0.35)); animation: bob 2.4s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-8px) rotate(-1deg); } }
+.tagline { margin: 0; font-size: 22px; font-weight: 800; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
+.keys { margin: 0; font-size: 15px; font-weight: 700; color: #fff8e8; text-shadow: 0 2px 3px rgba(0,0,0,0.7); }
+
+button {
+  font-family: var(--font); font-size: 24px; font-weight: 900; color: #fff;
+  background: linear-gradient(180deg, #ef6a5a, var(--red));
+  border: 4px solid #fff3df; border-radius: 22px; padding: 12px 34px; cursor: pointer;
+  box-shadow: 0 6px 0 #9e2e24, 0 10px 18px rgba(0,0,0,0.3);
+  transition: transform 0.08s;
+}
+button:hover { transform: translateY(-2px) scale(1.03); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #9e2e24; }
+
+.panel.big { padding: 26px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.panel.big h1 { margin: 0; font-size: 40px; color: var(--blue-dark); }
+.panel.big .stars { font-size: 40px; }
+.panel.big p { margin: 0 0 8px; font-size: 20px; }
+
+/* ---- Dev console ---- */
+.lil-gui.root { z-index: 50; }

@@ -18,7 +18,7 @@ Written 4 December 2026.
 | OpenGame account | `@Mado` (OG #7090). 2 jam entries per account; this game uses one |
 | Repo | https://github.com/AhmeddNaderr/opengame-jam-1 (public, branch `main`) |
 | Art tool | beancat.ai, run by the creator; Claude writes the prompts |
-| Code | Built by Claude. Not started yet |
+| Code | Built by Claude. Vite + Three.js, rough playable park as of 4 Dec |
 
 ### Rules the creator set (never break these)
 1. **Ask before every `opengame deploy` and `opengame publish`**, and wait for a clear yes.
@@ -59,8 +59,8 @@ Read https://opengame.io/for-agents.md and the CLI's `AGENTS.md` before deployin
 
 ### Jam "models used" (answer for the entry form)
 - Claude (code, design, prompts). This project used Claude Opus 5.5.
-- The beancat.ai image model: **still unknown, ask the creator**. Also confirm that
-  beancat's terms allow shipping the images in a game.
+- Images: **Grok Imagine** (xAI), run through beancat.ai (creator confirmed 4 Dec).
+  Still to confirm: that beancat's terms allow shipping the images in a game.
 - No sponsor tracks (no fal, Meshy or ElevenLabs used).
 
 ---
@@ -226,8 +226,8 @@ clicks, a cozy main theme and one loop per district.
 
 - **`art/reference/`** (in the repo): the creator's 13 original concept images, the style
   source (made on beancat.ai on 1 Dec 2026).
-- **`art/incoming/`** (in the repo once committed): processed names for Batches 1-4 as of
-  2 Dec (41 files). Batches 5-7 and the rest of 3-4 are **not sorted yet**.
+- **`art/incoming/`**: every raw image sorted with the names below (87 files, 4 Dec).
+  Review results, rejects and missing items: [`docs/ART_REVIEW.md`](ART_REVIEW.md).
 - **`art/raw/`** (in the repo) and `/Users/mac/Desktop/OpenGame Rescources/` on the first Mac: all raw
   downloads with random names (`download (12).jpeg`, `e.jpeg` and so on). On another
   computer, ask the creator to upload them. Sort them by looking at each image; see the
@@ -394,6 +394,26 @@ code with a matching rounded font).
 - GitHub repo created and pushed: `CLAUDE.md`, docs, concept art, key frames.
 - Game concept, art direction, prompt packs for Batches 1-7.
 - The creator generated Batches 1-7 on beancat.
+- **4 Dec:** step 1 (art sorted and reviewed, see `docs/ART_REVIEW.md`; missing-art prompts
+  in `docs/PROMPTS_ROUND2.md`), step 3 for the park and shared art (`tools/process_art.py`
+  writes `public/assets/` and `assets/manifest.json`), and a first rough playable park
+  (step 4): `npm install`, `npm run dev`. See "Rough park build" below.
+
+### Rough park build (4 Dec)
+- `src/`: `main.js` (loop, delivery round, HUD), `world.js` (ground shader, hand-placed
+  park layout, colliders), `sprite.js` (painted billboards and blob shadows), `pigeon.js`
+  (hop, flap, glide, stamina, stun), `hazards.js` (cat, falling pots, thistles), `fx.js`
+  (particles, butterflies, leaves, fountain spray), `overlays.js` (framing leaves, sun
+  shafts, paper grain), `dev.js` (console on the backtick key), `audio.js` (placeholder
+  sounds made in code).
+- A round is 5 letters: fetch each from the post office, deliver it to one of the 5
+  townsfolk, 1-3 stars by time left. The cat pounces if you land near its bush; pots start
+  falling after the first delivery; thistles stun on contact.
+- Gaps against the design: Shift glide (glide is "hold Space" for now), E to deliver
+  (delivery is automatic on arrival), letters dropping on a hit, the hawk, crow, power-ups
+  and the pigeon bone rig are not built yet. Frame rate not yet measured on a real GPU.
+- Never name a property `pivot` on a Three.js object: r187 uses `Object3D.pivot` and
+  NaNs every matrix.
 
 ### Next steps, in order
 1. **Collect and sort all art** into `art/incoming/` with the names in section 5. Review
@@ -425,7 +445,7 @@ code with a matching rounded font).
 - 17-18 Dec: fixes, publish, buffer.
 
 ### Open questions for the creator
-- The beancat model name and terms.
+- beancat's terms for shipping the images (model confirmed: Grok Imagine).
 - Sound: ElevenLabs key or code effects plus CC0 music.
 - Keep the repo public or make it private.
 - Confirm the track (Action & adventure) and the title "Pigeon Post".

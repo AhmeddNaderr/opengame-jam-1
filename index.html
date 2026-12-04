@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pigeon Post</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+    <div id="shafts"></div>
+    <div id="framing"></div>
+    <div id="grain"></div>
+    <div id="hud" class="hidden">
+      <div id="hud-left" class="panel">
+        <div class="row"><img src="./assets/sprites/pk-letter.webp" alt="" /><span id="hud-delivered">0 / 5</span></div>
+        <div class="row stars" id="hud-stars"></div>
+      </div>
+      <div id="hud-timer" class="panel hidden"><span id="hud-time">30</span></div>
+      <div id="hud-task" class="panel"></div>
+      <div id="stamina"><div id="stamina-fill"></div><span>FLAP</span></div>
+      <div id="pointer"><img src="./assets/sprites/pk-letter.webp" alt="" /></div>
+    </div>
+    <div id="title" class="screen">
+      <img id="logo" src="./assets/sprites/logo.webp" alt="Pigeon Post" />
+      <p class="tagline">Deliver every letter in the park before time runs out.</p>
+      <button id="start">Start delivering</button>
+      <p class="keys">Move: WASD or arrows &nbsp;·&nbsp; Flap: Space (tap) &nbsp;·&nbsp; Glide: hold Space</p>
+    </div>
+    <div id="end" class="screen hidden">
+      <div class="panel big">
+        <h1 id="end-title">All delivered!</h1>
+        <div id="end-stars" class="stars"></div>
+        <p id="end-text"></p>
+        <button id="again">Deliver again</button>
+      </div>
+    </div>
+    <div id="toast"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
